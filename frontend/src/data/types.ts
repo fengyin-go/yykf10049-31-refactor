@@ -5,7 +5,11 @@ export type EntryRow = {
   status: string
   pending: boolean
   abnormal: boolean
-  [field: string]: string | number | boolean
+  // 观测登记契约的受理留痕（仅水样/气体记录落盘，不进 CSV、不占字段列）。
+  受理定义?: string
+  定义版本?: string
+  采样点号?: string
+  [field: string]: string | number | boolean | undefined
 }
 
 export type ModuleMeta = {
@@ -31,6 +35,7 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  info?: boolean
 }
 
 export type OverviewResult = {

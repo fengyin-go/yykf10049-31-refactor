@@ -57,3 +57,30 @@ export function resetRows(key: string): EntryRow[] {
 export function storageKey(): string {
   return STORAGE_KEY
 }
+
+// ===== 契约试行 / 采样复查的独立持久化（与业务条目分开存，互不污染） =====
+
+function readJson<T>(key: string, fallback: T): T {
+  if (typeof window === 'undefined' || !window.localStorage) return clone(fallback)
+  const raw = window.localStorage.getItem(key)
+  if (!raw) return clone(fallback)
+  try {
+    return JSON.parse(raw) as T
+  } catch {
+    return clone(fallback)
+  }
+}
+
+function writeJson<T>(key: string, value: T): void {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.setItem(key, JSON.stringify(value))
+  }
+}
+
+export function loadJson<T>(key: string, fallback: T): T {
+  return readJson(key, fallback)
+}
+
+export function persistJson<T>(key: string, value: T): void {
+  writeJson(key, value)
+}

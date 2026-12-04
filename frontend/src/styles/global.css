@@ -253,3 +253,18 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+
+/* 观测登记契约：试行面板、来源标记与复查页 */
+.trial-panel { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.trial-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; font-size: 13px; }
+.trial-desc { color: var(--muted); font-size: 12px; }
+.trial-list { margin: 8px 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+.trial-list em { font-style: normal; color: #ab6e29; }
+.trial-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-top: 1px solid var(--border); padding-top: 10px; }
+.trial-label { font-size: 13px; color: var(--muted); }
+.trial-check { display: flex; align-items: center; gap: 4px; font-size: 13px; }
+.trial-check input { width: auto; }
+.source-tag { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.required-mark { color: #b42318; font-style: normal; }
+.info-text { color: #175849; }
+.section-title { font-size: 16px; margin: 18px 0 8px; }

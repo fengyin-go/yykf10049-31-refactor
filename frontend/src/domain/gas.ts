@@ -1,15 +1,21 @@
 import type { EntryRow } from '@/data/types'
+import { baselineContract } from './observation/registry'
+
+// 观测登记契约（气体检测）：与水样共用 observation 契约层。
+// 气体检测不挂试行，登记、提交确认与检测确认权限/动作完全沿用基线处理。
+const contract = baselineContract('gas')
 
 export const MODULE = 'gas'
 export const ENTITY = '气体检测'
 export const NAME = '气体检测'
-export const OPERATION_TERM = "检测确认"
-export const FIELDS = ["检测位置", "气体类型", "浓度读数", "报警状态", "负责人", "附注"]
-export const REQUIRED_FIELDS = ["检测位置", "气体类型", "浓度读数"]
-export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
-export const ACTION_RULES: Record<string, string> = {"检测确认": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
+export const OPERATION_TERM = '检测确认'
+export const FIELDS = [...contract.fields]
+export const REQUIRED_FIELDS = [...contract.requiredFields]
+export const STATUS_ORDER = [...contract.statuses]
+export const ACTION_RULES: Record<string, string> = { ...contract.actionRules }
 
 export function validate(values: Record<string, string>): string[] {
+  // 空值判定保持不变：trim 后为空即缺填。
   return REQUIRED_FIELDS.filter((field) => !values[field]?.trim())
 }
 

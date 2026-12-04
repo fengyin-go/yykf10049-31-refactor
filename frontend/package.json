@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "verify": "esbuild tests/run.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=/tmp/field-sampler-verify.mjs && node /tmp/field-sampler-verify.mjs"
   },
   "dependencies": {
     "vue": "^3.4.21",

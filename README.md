@@ -38,6 +38,34 @@ cd frontend
 npm run build
 ```
 
+端到端核验（用内存 localStorage 跑通受理、试行、复查与导出的全部场景，无需浏览器）：
+
+```bash
+cd frontend
+npm run verify
+```
+
+## 观测登记契约（水样采集 / 气体检测）
+
+水样采集与气体检测共用一套登记契约与发布流水线，代码集中在
+`frontend/src/domain/observation/` 与 `frontend/src/api/observation-service.ts`：
+
+- `contract.ts` / `registry.ts`：契约声明与登记表。基线定义固定为 `v1`，字段原名、顺序与
+  trim 空值判定不变；试行定义只追加（含撤回时间戳），任意时刻最多一版试行生效，可撤回且
+  撤回不改写历史版本，已确认/已落盘观测永远按提交时的定义读写、查询与导出。
+- `review.ts` / `review-types.ts`：采样复查待办与同点联合巡查的纯函数状态模型
+  （补填 → 联合巡查 → 同点核验）。
+- 每条水样/气体记录落盘 `受理定义`、`定义版本`（必要时含内部 `采样点号`）留痕；这些留痕
+  不进 CSV、不占字段列，CSV 表头与内容与试行前逐字段一致。
+- 在途表单在打开瞬间快照受理定义（`FormReceipt`）：提交时先按表单来源定义判定必填，
+  再与当前生效定义比对——冲突只挂采样复查待补填并标清来源，绝不凭空补值；待补填未办结前
+  「提交确认」被拦截。
+- 气体检测不挂试行：登记、提交确认、检测确认的动作与权限完全沿用基线；同点联合巡查只读取
+  已确认的气体检测结果，不修改气体记录。
+- 试行/复查数据独立持久化在 `localStorage`：`field-sampler:observation-contracts`、
+  `field-sampler:review-todos`、`field-sampler:joint-patrols`，与业务条目
+  `field-sampler:entries` 分开存放。
+
 ## 业务模块
 
 | 模块 | 目录 | 业务对象 | 主要字段 |
